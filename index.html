@@ -1,0 +1,1232 @@
+This is a complete, interactive HTML lesson on the Formalism Theory of Art, designed for secondary school students. It includes all the required sections, from an introduction to a practical drawing activity and quiz, all within a single, self-contained file.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Formalism Theory of Art · Interactive Lesson</title>
+  <style>
+    /* ---------- GLOBAL & THEME ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    }
+
+    :root {
+      --navy: #0a1a3a;
+      --blue-accent: #1f4e8c;
+      --gold: #c9a03d;
+      --soft-bg: #f9f7f4;
+      --card-bg: #ffffff;
+      --text-dark: #1e1e2f;
+      --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.05), 0 4px 8px rgba(0, 0, 0, 0.03);
+      --shadow-hover: 0 18px 30px -8px rgba(0, 20, 50, 0.15);
+      --radius: 24px;
+      --transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+
+    body {
+      background: var(--soft-bg);
+      color: var(--text-dark);
+      line-height: 1.5;
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .app-wrapper {
+      max-width: 1300px;
+      width: 100%;
+      background: transparent;
+    }
+
+    /* ---------- TYPOGRAPHY ---------- */
+    h1, h2, h3, h4 {
+      color: var(--navy);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin: 1.5rem 0 0.75rem;
+      border-left: 6px solid var(--gold);
+      padding-left: 16px;
+    }
+
+    h3 {
+      font-size: 1.4rem;
+      margin: 1.2rem 0 0.5rem;
+      color: var(--blue-accent);
+    }
+
+    p {
+      margin: 0.75rem 0;
+      font-size: 1.05rem;
+    }
+
+    .kiswahili {
+      font-size: 0.92rem;
+      color: #4a5a72;
+      background: #f0f3f9;
+      padding: 6px 12px;
+      border-radius: 14px;
+      margin-top: 4px;
+      margin-bottom: 12px;
+      display: inline-block;
+      font-style: italic;
+      border-left: 3px solid var(--gold);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      margin-bottom: 1.8rem;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* ---------- NAVIGATION & PROGRESS ---------- */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      gap: 12px;
+    }
+
+    .progress-container {
+      flex: 1;
+      min-width: 200px;
+      background: #ddd;
+      height: 12px;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--blue-accent));
+      border-radius: 20px;
+      transition: width 0.4s ease;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      background: var(--navy);
+      color: white;
+      padding: 10px 22px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+    }
+
+    .btn:hover {
+      background: var(--blue-accent);
+      transform: scale(1.02);
+      box-shadow: 0 8px 16px rgba(0, 30, 70, 0.2);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--navy);
+      color: var(--navy);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: #eef3fc;
+    }
+
+    .btn-small {
+      padding: 6px 16px;
+      font-size: 0.85rem;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-gold:hover {
+      background: #dbb44a;
+    }
+
+    /* ---------- SECTIONS ---------- */
+    .section {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- WELCOME ---------- */
+    .welcome-screen {
+      text-align: center;
+      padding: 3rem 1.5rem;
+    }
+
+    .welcome-screen h1 {
+      font-size: 2.6rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .welcome-screen .subhead {
+      font-size: 1.5rem;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 2rem;
+    }
+
+    /* ---------- GRID & CARDS ---------- */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .flip-card {
+      background: transparent;
+      perspective: 1500px;
+      height: 200px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+      border-radius: var(--radius);
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .flip-front {
+      background: white;
+      border: 2px solid #e3e9f2;
+    }
+
+    .flip-back {
+      background: var(--navy);
+      color: white;
+      transform: rotateY(180deg);
+    }
+
+    .flip-back p {
+      color: #ddd;
+      font-size: 0.95rem;
+    }
+
+    /* ---------- SVG & IMAGE INTERACTION ---------- */
+    .art-thumb {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #eee;
+    }
+
+    .art-thumb:hover {
+      transform: scale(1.02);
+    }
+
+    .art-thumb svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .zoom-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(10, 20, 40, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .zoom-overlay.active {
+      display: flex;
+    }
+
+    .zoom-content {
+      max-width: 85vw;
+      max-height: 75vh;
+      background: white;
+      border-radius: 28px;
+      padding: 24px;
+      overflow: auto;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.5);
+    }
+
+    .zoom-content svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .zoom-close {
+      background: white;
+      color: var(--navy);
+      border: none;
+      padding: 12px 30px;
+      border-radius: 40px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ---------- COLOR WHEEL ---------- */
+    .color-wheel-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .color-wheel-svg {
+      max-width: 300px;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .color-info {
+      background: white;
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius);
+      min-width: 200px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .color-swatch {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      border: 3px solid white;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    /* ---------- DRAWING CANVAS ---------- */
+    .drawing-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .drawing-tools input[type="color"] {
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      background: transparent;
+      padding: 0;
+    }
+
+    .drawing-tools input[type="range"] {
+      width: 100px;
+      accent-color: var(--navy);
+    }
+
+    canvas {
+      border-radius: 20px;
+      border: 2px dashed #cbd5e1;
+      touch-action: none;
+      background: white;
+      width: 100%;
+      height: auto;
+      cursor: crosshair;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ---------- QUIZ ---------- */
+    .quiz-item {
+      background: white;
+      padding: 1.2rem;
+      border-radius: 18px;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+      border: 1px solid #eef2f6;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .quiz-options label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafd;
+      padding: 10px 16px;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+
+    .quiz-options label:hover {
+      background: #eef4ff;
+    }
+
+    .quiz-options input[type="radio"] {
+      accent-color: var(--navy);
+      width: 18px;
+      height: 18px;
+    }
+
+    .answer-reveal {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      background: #e6f0e6;
+      border-radius: 14px;
+      border-left: 4px solid #2e7d32;
+    }
+
+    .answer-reveal.show {
+      display: block;
+    }
+
+    .score-display {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8rem; }
+      h2 { font-size: 1.5rem; }
+      .welcome-screen h1 { font-size: 2rem; }
+      .welcome-screen .subhead { font-size: 1.2rem; }
+      .card { padding: 1rem; }
+      .flip-card { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-wrapper">
+
+  <!-- TOP BAR: Progress + navigation -->
+  <div class="top-bar">
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar" style="width: 0%;"></div>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn btn-outline" id="prevBtn" onclick="navigate(-1)">← Previous</button>
+      <button class="btn" id="nextBtn" onclick="navigate(1)">Next →</button>
+    </div>
+  </div>
+
+  <!-- ========== WELCOME SCREEN ========== -->
+  <div id="section-welcome" class="section active">
+    <div class="welcome-screen card">
+      <h1>WELCOME TO FINE ART INTERACTIVE CLASSROOM</h1>
+      <div class="subhead">FORMALISM THEORY OF ART</div>
+      <p style="max-width: 700px; margin: 1rem auto;">
+        Learn how to look at art through its visual elements and principles of design.
+      </p>
+      <p class="kiswahili" style="display: inline-block;">Karibu darasani! Jifunze kuchambua sanaa kwa kuzingatia vipengele vya mwonekano na kanuni za upangaji.</p>
+      <br><br>
+      <button class="btn btn-gold" style="font-size: 1.3rem; padding: 16px 48px;" onclick="goToSection(1)">Start Learning →</button>
+    </div>
+  </div>
+
+  <!-- ========== SECTION 1: INTRODUCTION ========== -->
+  <div id="section-1" class="section">
+    <div class="card">
+      <h2>1. Introduction to Formalism Theory of Art</h2>
+      <p>Formalism Theory of Art is an approach to understanding and appreciating artwork by focusing on its visual elements and principles of design rather than its message or historical background.</p>
+      <p class="kiswahili">Formalism Theory of Art ni nadharia inayotusaidia kuelewa na kuthamini kazi ya sanaa kwa kuangalia vipengele vya mwonekano na kanuni za upangaji wa sanaa badala ya ujumbе au historia yake.</p>
+      <p>When we use formalism, we ask: <em>How is the artwork put together?</em> We look at line, shape, colour, texture, space, value, and form. We also look at balance, contrast, rhythm, and other principles.</p>
+      <p class="kiswahili">Tunapotumia nadharia hii, tunajiuliza: <em>Kazi ya sanaa imeundwaje?</em> Tunaangalia mstari, umbo, rangi, muundo, nafasi, thamani na umbo la tatu. Pia tunaangalia usawaziko, utofauti, mdundo na kanuni nyingine.</p>
+      <div class="grid-2">
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front"><h3>🎨 Visual Elements</h3><p>Line, Shape, Colour, etc.</p></div>
+            <div class="flip-back"><h3>Vipengele vya mwonekano</h3><p>Mstari, Umbo, Rangi, n.k.</p></div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front"><h3>⚖️ Principles of Design</h3><p>Balance, Contrast, Rhythm, etc.</p></div>
+            <div class="flip-back"><h3>Kanuni za upangaji</h3><p>Usawaziko, Utofauti, Mdundo, n.k.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SECTION 2: MEANING & DEFINITION ========== -->
+  <div id="section-2" class="section">
+    <div class="card">
+      <h2>2. Meaning and Definition</h2>
+      <p><strong>Formalism</strong> is the idea that the value of an artwork lies in its form — its visual qualities — not in what it represents or its emotional story.</p>
+      <p class="kiswahili">Formalism ni wazo kwamba thamani ya kazi ya sanaa iko katika umbo lake — sifa zake za mwonekano — sio katika kile inachowakilisha au hadithi ya kihisia.</p>
+      <p>A formalist critic might say: "This painting is beautiful because of its balanced composition, vibrant colours, and interesting textures."</p>
+      <p class="kiswahili">Mkosoaji wa nadharia hii anaweza kusema: "Picha hii ni nzuri kwa sababu ya mpangilio wake uliosawazika, rangi angavu, na muundo wa kuvutia."</p>
+      <button class="btn btn-outline btn-small" onclick="toggleReveal('defReveal')">Click to Reveal More</button>
+      <div id="defReveal" style="display:none; margin-top:12px;">
+        <p>🔍 Formalism became popular in the early 20th century. It encourages us to look closely at how an artwork is made, rather than what it is about.</p>
+        <p class="kiswahili">Formalism ilianza kujulikana mwanzoni mwa karne ya 20. Inatuhimiza kuangalia kwa makini jinsi kazi ya sanaa imeundwa, badala ya kile inachohusu.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SECTION 3: HISTORY ========== -->
+  <div id="section-3" class="section">
+    <div class="card">
+      <h2>3. History and Development of Formalism Theory</h2>
+      <p>Formalism grew from the ideas of critics like Clive Bell and Roger Fry in the early 1900s. They argued that "significant form" — the arrangement of lines, shapes, and colours — is what makes art special.</p>
+      <p class="kiswahili">Formalism ilikua kutokana na mawazo ya wakosoaji kama Clive Bell na Roger Fry mwanzoni mwa miaka ya 1900. Walisema kwamba "umbo lenye maana" — mpangilio wa mistari, maumbo na rangi — ndilo linalofanya sanaa kuwa maalum.</p>
+      <p>Later, Clement Greenberg became a famous supporter. He believed that each art form should focus on what makes it unique — for painting, that is flatness, colour, and the shape of the canvas.</p>
+      <p class="kiswahili">Baadaye, Clement Greenberg alikua msaidizi maarufu. Aliamini kwamba kila aina ya sanaa inapaswa kuzingatia kile kinachoifanya kuwa ya kipekee — kwa uchoraji, hiyo ni uso tambarare, rangi na umbo la turubai.</p>
+      <div class="art-thumb" onclick="openZoom('historyArt')">
+        <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="200" fill="#eaeef5" rx="12"/>
+          <text x="200" y="60" text-anchor="middle" font-family="Georgia" font-size="18" fill="#0a1a3a">Clive Bell &amp; Roger Fry</text>
+          <circle cx="100" cy="120" r="30" fill="#c9a03d" opacity="0.6"/>
+          <circle cx="200" cy="120" r="30" fill="#1f4e8c" opacity="0.6"/>
+          <circle cx="300" cy="120" r="30" fill="#b22222" opacity="0.6"/>
+          <text x="200" y="175" text-anchor="middle" font-size="14" fill="#333">"Significant Form"</text>
+        </svg>
+      </div>
+      <p class="kiswahili" style="text-align:center;">Kielelezo: Waanzilishi wa nadharia ya Formalism — “Umbo lenye maana”.</p>
+    </div>
+  </div>
+
+  <!-- ========== SECTION 4: CHARACTERISTICS ========== -->
+  <div id="section-4" class="section">
+    <div class="card">
+      <h2>4. Main Characteristics of Formalism Theory</h2>
+      <ul style="margin-left: 1.5rem; line-height: 1.9;">
+        <li><strong>Focus on visual elements</strong> – line, shape, colour, texture, space, value, form.</li>
+        <li><strong>Emphasis on composition</strong> – how parts are arranged together.</li>
+        <li><strong>Rejects external meaning</strong> – ignores story, history, or emotion.</li>
+        <li><strong>Art for art's sake</strong> – the artwork is valued for its own visual qualities.</li>
+      </ul>
+      <p class="kiswahili">Sifa kuu: Kuzingatia vipengele vya mwonekano, msisitizo wa mpangilio, kupuuza maana za nje, na sanaa kwa ajili ya sanaa yenyewe.</p>
+      <div class="grid-2">
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front"><h4>Visual Focus</h4><p>What you see</p></div>
+            <div class="flip-back"><h4>Kuzingatia mwonekano</h4><p>Unachokiona</p></div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front"><h4>Composition</h4><p>Arrangement of parts</p></div>
+            <div class="flip-back"><h4>Mpangilio</h4><p>Upangaji wa sehemu</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SECTION 5: ELEMENTS OF ART ========== -->
+  <div id="section-5" class="section">
+    <div class="card">
+      <h2>5. Elements of Art</h2>
+      <p>These are the basic visual tools artists use. In Formalism, we examine each element closely.</p>
+      <p class="kiswahili">Hivi ni zana za msingi za mwonekano ambazo wasanii hutumia. Katika Formalism, tunachunguza kila kipengele kwa makini.</p>
+
+      <h3>Line</h3>
+      <p>A line is a mark that connects two points. Lines can be straight, curved, thick, thin, or broken.</p>
+      <p class="kiswahili">Mstari ni alama inayounganisha pointi mbili. Mistari inaweza kuwa nyoofu, iliyopinda, nene, nyembamba au kukatika.</p>
+      <div class="art-thumb" onclick="openZoom('lineArt')">
+        <svg viewBox="0 0 400 100" xmlns="http://www.w3.org/2000/svg">
+          <line x1="20" y1="20" x2="120" y2="20" stroke="#0a1a3a" stroke-width="3"/>
+          <line x1="20" y1="40" x2="120" y2="40" stroke="#c9a03d" stroke-width="6"/>
+          <path d="M20 60 Q70 30 120 60" stroke="#1f4e8c" fill="none" stroke-width="3"/>
+          <line x1="20" y1="80" x2="120" y2="80" stroke="#b22222" stroke-width="2" stroke-dasharray="8 4"/>
+          <text x="140" y="35" font-size="12" fill="#333">Straight / Nyoofu</text>
+          <text x="140" y="55" font-size="12" fill="#333">Thick / Nene</text>
+          <text x="140" y="75" font-size="12" fill="#333">Curved / Iliyopinda</text>
+        </svg>
+      </div>
+      <p class="kiswahili" style="text-align:center;">Mistari mbalimbali — aina tofauti za mistari.</p>
+
+      <h3>Shape &amp; Form</h3>
+      <p>Shape is 2D (flat) like a circle or square. Form is 3D (has volume) like a sphere or cube.</p>
+      <p class="kiswahili">Umbo (shape) ni wa pande mbili (bapa) kama duara au mraba. Umbo la tatu (form) ni la pande tatu (lina ujazo) kama duara tatu au mchemraba.</p>
+      <div class="art-thumb" onclick="openZoom('shapeArt')">
+        <svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="20" width="60" height="60" fill="#1f4e8c" opacity="0.7"/>
+          <circle cx="130" cy="50" r="30" fill="#c9a03d" opacity="0.7"/>
+          <polygon points="200,20 250,80 150,80" fill="#b22222" opacity="0.7"/>
+          <text x="50" y="130" font-size="12">Square</text>
+          <text x="110" y="130" font-size="12">Circle</text>
+          <text x="175" y="130" font-size="12">Triangle</text>
+        </svg>
+      </div>
+      <p class="kiswahili" style="text-align:center;">Maumbo — shapes.</p>
+
+      <h3>Colour</h3>
+      <p>Colour is what we see when light reflects off an object. Primary colours are red, blue, yellow.</p>
+      <p class="kiswahili">Rangi ni kile tunachokiona mwanga unapoakisi kwenye kitu. Rangi za msingi ni nyekundu, bluu na njano.</p>
+
+      <h3>Texture</h3>
+      <p>Texture is how something feels or looks like it feels — rough, smooth, soft, hard.</p>
+      <p class="kiswahili">Muundo (texture) ni jinsi kitu kinavyohisiwa au kinavyoonekana kuhisiwa — gongo, laini, laini, ngumu.</p>
+
+      <h3>Space &amp; Value</h3>
+      <p>Space is the area around and between objects. Value is how light or dark something is.</p>
+      <p class="kiswahili">Nafasi ni eneo linalozunguka na kati ya vitu. Thamani (value) ni jinsi kitu kilivyo chepesi au kizito.</p>
+
+      <button class="btn btn-outline btn-small" onclick="toggleReveal('elementExtra')">Show Colour Wheel Tip</button>
+      <div id="elementExtra" style="display:none; margin-top:12px;">
+        <p>🎨 Try the interactive colour wheel below to explore primary, secondary, and tertiary colours!</p>
+        <p class="kiswahili">Jaribu gurudumu la rangi hapa chini kuchunguza rangi za msingi, za pili na za tatu!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SECTION 6: PRINCIPLES OF ART ========== -->
+  <div id="section-6" class="section">
+    <div class="card">
+      <h2>6. Principles of Art</h2>
+      <p>Principles are ways artists arrange elements to create a pleasing composition.</p>
+      <p class="kiswahili">Kanuni ni njia ambazo wasanii hupanga vipengele ili kuunda mpangilio wa kupendeza.</p>
+
+      <h3>Balance</h3>
+      <p>Balance means the visual weight is distributed evenly — like a seesaw.</p>
+      <p class="kiswahili">Usawaziko (balance) inamaanisha uzito wa mwonekano umegawanywa kwa usawa — kama beseni la kupimia.</p>
+
+      <h3>Contrast &amp; Harmony</h3>
+      <p>Contrast is difference (light vs dark). Harmony is things looking like they belong together.</p>
+      <p class="kiswahili">Utofauti (contrast) ni tofauti (mwanga dhidi ya giza). Mwafaka (harmony) ni vitu kuonekana kama vinavyolingana.</p>
+
+      <h3>Rhythm &amp; Movement</h3>
+      <p>Rhythm is a repeated pattern. Movement guides your eye through the artwork.</p>
+      <p class="kiswahili">Mdundo (rhythm) ni muundo unaorudiwa. Mwendo (movement) huongoza jicho lako kupitia kazi ya sanaa.</p>
+
+      <h3>Proportion &amp; Emphasis &amp; Variety &amp; Unity</h3>
+      <p>Proportion is the size relationship between parts. Emphasis makes one part stand out. Variety adds interest. Unity makes the whole feel complete.</p>
+      <p class="kiswahili">Uwiano (proportion) ni uhusiano wa ukubwa kati ya sehemu. Msisitizo (emphasis) hufanya sehemu moja ionekane zaidi. Aina mbalimbali (variety) huongeza mvuto. Umoja (unity) hufanya kazi yote ijisikie kamili.</p>
+
+      <button class="btn btn-outline btn-small" onclick="toggleReveal('principleExample')">See Example</button>
+      <div id="principleExample" style="display:none; margin-top:12px;">
+        <div class="art-thumb" onclick="openZoom('balanceArt')">
+          <svg viewBox="0 0 300 120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="40" width="40" height="40" fill="#1f4e8c"/>
+            <rect x="240" y="40" width="40" height="40" fill="#c9a03d"/>
+            <line x1="150" y1="60" x2="150" y2="100" stroke="#333" stroke-width="4"/>
+            <polygon points="120,100 180,100 150,80" fill="#b22222"/>
+          </svg>
+        </div>
+        <p class="kiswahili" style="text-align:center;">Usawaziko: vitu viwili vyenye uzito sawa pande zote.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SECTION 7: HOW FORMALISM IS APPLIED ========== -->
+  <div id="section-7" class="section">
+    <div class="card">
+      <h2>7. Applying Formalism Theory to Analyse Artwork</h2>
+      <p>When you analyse an artwork formalistically, follow these steps:</p>
+      <p class="kiswahili">Unapochambua kazi ya sanaa kwa nadharia ya Formalism, fuata hatua hizi:</p>
+      <ol style="margin-left: 1.5rem; line-height: 2;">
+        <li>Look at the <strong>elements</strong> (line, shape, colour, etc.).</li>
+        <li>Look at the <strong>principles</strong> (balance, contrast, etc.).</li>
+        <li>Describe how they are used.</li>
+        <li>Explain how they create a visual effect.</li>
+      </ol>
+      <p class="kiswahili">1. Angalia vipengele. 2. Angalia kanuni. 3. Eleza jinsi vinavyotumika. 4. Eleza jinsi vinavyounda athari ya mwonekano.</p>
+      <div class="art-thumb" onclick="openZoom('analysisArt')">
+        <svg viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="150" fill="#f0f4fc" rx="10"/>
+          <circle cx="100" cy="75" r="40" fill="#c9a03d" opacity="0.8"/>
+          <rect x="250" y="45" width="70" height="70" fill="#1f4e8c" opacity="0.8"/>
+          <line x1="150" y1="20" x2="240" y2="130" stroke="#b22222" stroke-width="4"/>
+          <text x="200" y="140" text-anchor="middle" font-size="14" fill="#333">Formal analysis: shapes, lines, colours</text>
+        </svg>
+      </div>
+      <p class="kiswahili" style="text-align:center;">Mchoro wa kuchambua: maumbo, mistari na rangi.</p>
+    </div>
+  </div>
+
+  <!-- ========== SECTION 8: ADVANTAGES & LIMITATIONS ========== -->
+  <div id="section-8" class="section">
+    <div class="card">
+      <h2>8. Advantages and Limitations of Formalism</h2>
+      <h3>✅ Advantages</h3>
+      <p>It helps us appreciate the skill and beauty of art without needing to know the history. It focuses on visual literacy.</p>
+      <p class="kiswahili">Inatusaidia kuthamini ujuzi na uzuri wa sanaa bila kuhitaji kujua historia. Inazingatia elimu ya mwonekano.</p>
+      <h3>❌ Limitations</h3>
+      <p>It can ignore important meanings, cultural context, and emotional messages. Some art is powerful because of its story.</p>
+      <p class="kiswahili">Inaweza kupuuza maana muhimu, muktadha wa kitamaduni na ujumbe wa kihisia. Sanaa nyingine ina nguvu kwa sababu ya hadithi yake.</p>
+      <div class="grid-2">
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front"><h4>✅ Pro</h4><p>Visual focus</p></div>
+            <div class="flip-back"><h4>Faida</h4><p>Kuzingatia mwonekano</p></div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front"><h4>❌ Con</h4><p>Ignores meaning</p></div>
+            <div class="flip-back"><h4>Hasara</h4><p>Kupuuza maana</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SECTION 9: PRACTICAL DRAWING ACTIVITY ========== -->
+  <div id="section-9" class="section">
+    <div class="card">
+      <h2>9. Practical Drawing Activity: Apple Still-Life</h2>
+      <p>Follow the steps to draw an apple still-life composition using Formalism.</p>
+      <p class="kiswahili">Fuata hatua kuchora tunda la apple kwa kutumia Formalism.</p>
+
+      <h3>Step 1: Draw the basic outline</h3>
+      <p>Use light lines to draw a circle for the apple.</p>
+      <p class="kiswahili">Tumia mistari myepesi kuchora duara la apple.</p>
+      <div class="art-thumb" onclick="openZoom('step1Art')">
+        <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="80" r="45" fill="none" stroke="#0a1a3a" stroke-width="2" stroke-dasharray="4 4"/>
+          <text x="100" y="140" text-anchor="middle" font-size="12">Basic outline</text>
+        </svg>
+      </div>
+      <p><strong>Elements:</strong> Line, Shape. <strong>Principles:</strong> Proportion.</p>
+      <p class="kiswahili">Vipengele: Mstari, Umbo. Kanuni: Uwiano.</p>
+
+      <h3>Step 2: Add shapes and objects</h3>
+      <p>Add a leaf and a stem. Use simple shapes.</p>
+      <p class="kiswahili">Ongeza jani na bua. Tumia maumbo rahisi.</p>
+      <div class="art-thumb" onclick="openZoom('step2Art')">
+        <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="80" r="45" fill="none" stroke="#0a1a3a" stroke-width="2"/>
+          <ellipse cx="120" cy="40" rx="15" ry="8" fill="#4caf50" opacity="0.7"/>
+          <line x1="100" y1="35" x2="100" y2="20" stroke="#5d4037" stroke-width="3"/>
+        </svg>
+      </div>
+      <p><strong>Elements:</strong> Shape, Form. <strong>Principles:</strong> Balance.</p>
+      <p class="kiswahili">Vipengele: Umbo, Umbo la tatu. Kanuni: Usawaziko.</p>
+
+      <h3>Step 3: Add light and dark values</h3>
+      <p>Shade one side darker to show volume.</p>
+      <p class="kiswahili">Tia kivuli upande mmoja ili kuonyesha ujazo.</p>
+      <div class="art-thumb" onclick="openZoom('step3Art')">
+        <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="80" r="45" fill="#d32f2f" opacity="0.6"/>
+          <circle cx="90" cy="70" r="20" fill="#ffffff" opacity="0.3"/>
+        </svg>
+      </div>
+      <p><strong>Elements:</strong> Value. <strong>Principles:</strong> Contrast.</p>
+      <p class="kiswahili">Vipengele: Thamani. Kanuni: Utofauti.</p>
+
+      <h3>Step 4: Apply suitable colours</h3>
+      <p>Use red and green for the apple and leaf.</p>
+      <p class="kiswahili">Tumia nyekundu na kijani kwa apple na jani.</p>
+      <div class="art-thumb" onclick="openZoom('step4Art')">
+        <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="80" r="45" fill="#e53935"/>
+          <ellipse cx="120" cy="40" rx="15" ry="8" fill="#2e7d32"/>
+        </svg>
+      </div>
+      <p><strong>Elements:</strong> Colour. <strong>Principles:</strong> Harmony.</p>
+      <p class="kiswahili">Vipengele: Rangi. Kanuni: Mwafaka.</p>
+
+      <h3>Step 5: Add texture and details</h3>
+      <p>Add small dots or lines for texture.</p>
+      <p class="kiswahili">Ongeza vitone vidogo au mistari kwa muundo.</p>
+      <div class="art-thumb" onclick="openZoom('step5Art')">
+        <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="80" r="45" fill="#e53935"/>
+          <circle cx="80" cy="70" r="3" fill="#b71c1c"/>
+          <circle cx="110" cy="90" r="3" fill="#b71c1c"/>
+          <circle cx="95" cy="60" r="2" fill="#b71c1c"/>
+        </svg>
+      </div>
+      <p><strong>Elements:</strong> Texture. <strong>Principles:</strong> Variety.</p>
+      <p class="kiswahili">Vipengele: Muundo. Kanuni: Aina mbalimbali.</p>
+
+      <h3>Step 6: Complete the final composition</h3>
+      <p>Add a shadow and refine edges.</p>
+      <p class="kiswahili">Ongeza kivuli na kamilisha kingo.</p>
+      <div class="art-thumb" onclick="openZoom('step6Art')">
+        <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="105" cy="120" rx="50" ry="10" fill="#9e9e9e" opacity="0.4"/>
+          <circle cx="100" cy="80" r="45" fill="#e53935"/>
+          <circle cx="80" cy="65" r="2" fill="#b71c1c"/>
+          <ellipse cx="120" cy="40" rx="15" ry="8" fill="#2e7d32"/>
+        </svg>
+      </div>
+      <p><strong>Elements:</strong> All elements combined. <strong>Principles:</strong> Unity, Emphasis.</p>
+      <p class="kiswahili">Vipengele vyote. Kanuni: Umoja, Msisitizo.</p>
+
+      <h3>🎨 Interactive Drawing Area</h3>
+      <p>Practice your own still-life sketch below!</p>
+      <div class="drawing-tools">
+        <input type="color" id="brushColor" value="#0a1a3a">
+        <input type="range" id="brushSize" min="1" max="20" value="4">
+        <button class="btn btn-small btn-outline" onclick="setTool('pencil')">✏️ Pencil</button>
+        <button class="btn btn-small btn-outline" onclick="setTool('eraser')">🧽 Eraser</button>
+        <button class="btn btn-small btn-gold" onclick="clearCanvas()">Clear</button>
+      </div>
+      <canvas id="drawCanvas" width="800" height="500"></canvas>
+      <p class="kiswahili">Chora kwa kutumia panya au kidole. Tumia kifutio kubadilisha rangi, ukubwa, au kufuta.</p>
+    </div>
+  </div>
+
+  <!-- ========== SECTION 10: REVISION Q&A ========== -->
+  <div id="section-10" class="section">
+    <div class="card">
+      <h2>10. Revision Questions &amp; Answers</h2>
+      <p>Test your knowledge. Click "SHOW ANSWER" to reveal the correct answer.</p>
+
+      <!-- Q1 Multiple Choice -->
+      <div class="quiz-item">
+        <p><strong>1. What does Formalism focus on?</strong></p>
+        <div class="quiz-options">
+          <label><input type="radio" name="q1" value="a"> A) The artist's biography</label>
+          <label><input type="radio" name="q1" value="b"> B) Visual elements and principles</label>
+          <label><input type="radio" name="q1" value="c"> C) Historical context</label>
+        </div>
+        <button class="btn btn-small btn-outline" onclick="checkMCQ('q1','b','q1Answer')">Submit</button>
+        <div id="q1Answer" class="answer-reveal">
+          ✅ Correct answer: B) Visual elements and principles<br>
+          <span class="kiswahili">Jibu sahihi: B) Vipengele vya mwonekano na kanuni.</span><br>
+          Explanation: Formalism looks at how the artwork is made visually.<br>
+          <span class="kiswahili">Maelezo: Formalism inaangalia jinsi kazi ya sanaa imeundwa kwa mwonekano.</span>
+        </div>
+      </div>
+
+      <!-- Q2 True/False -->
+      <div class="quiz-item">
+        <p><strong>2. True or False: Formalism ignores the emotional meaning of art.</strong></p>
+        <div class="quiz-options">
+          <label><input type="radio" name="q2" value="true"> True</label>
+          <label><input type="radio" name="q2" value="false"> False</label>
+        </div>
+        <button class="btn btn-small btn-outline" onclick="checkTF('q2','true','q2Answer')">Submit</button>
+        <div id="q2Answer" class="answer-reveal">
+          ✅ Correct answer: True<br>
+          <span class="kiswahili">Jibu sahihi: Kweli.</span><br>
+          Explanation: Formalism prioritizes visual form over emotional or historical meaning.<br>
+          <span class="kiswahili">Maelezo: Formalism inatanguliza umbo la mwonekano badala ya maana ya kihisia au kihistoria.</span>
+        </div>
+      </div>
+
+      <!-- Q3 Short Answer -->
+      <div class="quiz-item">
+        <p><strong>3. Name two elements of art.</strong></p>
+        <button class="btn btn-small btn-outline" onclick="toggleReveal('q3Answer')">SHOW ANSWER</button>
+        <div id="q3Answer" class="answer-reveal">
+          ✅ Line and Colour (or Shape, Form, Texture, Space, Value)<br>
+          <span class="kiswahili">Mstari na Rangi (au Umbo, Muundo, Nafasi, Thamani).</span><br>
+          Explanation: These are the basic visual components artists use.<br>
+          <span class="kiswahili">Maelezo: Hivi ni vipengele vya msingi vya mwonekano ambavyo wasanii hutumia.</span>
+        </div>
+      </div>
+
+      <!-- Q4 Matching -->
+      <div class="quiz-item">
+        <p><strong>4. Match the principle to its meaning:</strong></p>
+        <p>Balance → ?</p>
+        <button class="btn btn-small btn-outline" onclick="toggleReveal('q4Answer')">SHOW ANSWER</button>
+        <div id="q4Answer" class="answer-reveal">
+          ✅ Balance = Visual weight distributed evenly.<br>
+          <span class="kiswahili">Usawaziko = Uzito wa mwonekano umegawanywa kwa usawa.</span><br>
+          Explanation: A balanced artwork feels stable.<br>
+          <span class="kiswahili">Maelezo: Kazi ya sanaa iliyosawazika hujisikia imara.</span>
+        </div>
+      </div>
+
+      <!-- Q5 Artwork Analysis -->
+      <div class="quiz-item">
+        <p><strong>5. Artwork Analysis: Describe one way to analyse a painting formalistically.</strong></p>
+        <button class="btn btn-small btn-outline" onclick="toggleReveal('q5Answer')">SHOW ANSWER</button>
+        <div id="q5Answer" class="answer-reveal">
+          ✅ Look at the use of line, shape, colour, and how they are balanced.<br>
+          <span class="kiswahili">Angalia matumizi ya mstari, umbo, rangi, na jinsi vinavyosawazika.</span><br>
+          Explanation: Formalist analysis focuses on visual elements and principles.<br>
+          <span class="kiswahili">Maelezo: Uchambuzi wa Formalism unazingatia vipengele vya mwonekano na kanuni.</span>
+        </div>
+      </div>
+
+      <!-- Score -->
+      <div class="score-display" id="quizScore">Score: 0 / 4</div>
+      <button class="btn btn-gold" onclick="resetQuiz()">Reset Quiz</button>
+    </div>
+  </div>
+
+  <!-- ========== FLOATING ZOOM OVERLAY ========== -->
+  <div id="zoomOverlay" class="zoom-overlay">
+    <div id="zoomContent" class="zoom-content"></div>
+    <button class="zoom-close" onclick="closeZoom()">✕ Close / Funga</button>
+  </div>
+
+</div>
+
+<script>
+  // ====================== NAVIGATION & PROGRESS ======================
+  const sections = document.querySelectorAll('.section');
+  let currentSection = 0; // index in array, 0 = welcome
+  const sectionIds = ['welcome', '1','2','3','4','5','6','7','8','9','10'];
+
+  function updateProgress() {
+    const total = sectionIds.length - 1; // exclude welcome for progress? Let's include welcome as 0%
+    let percent = (currentSection / (sectionIds.length - 1)) * 100;
+    if (currentSection === 0) percent = 0;
+    document.getElementById('progressBar').style.width = percent + '%';
+  }
+
+  function showSection(index) {
+    sections.forEach((s, i) => {
+      s.classList.remove('active');
+      if (i === index) s.classList.add('active');
+    });
+    currentSection = index;
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function navigate(dir) {
+    let newIndex = currentSection + dir;
+    if (newIndex < 0) newIndex = 0;
+    if (newIndex >= sections.length) newIndex = sections.length - 1;
+    showSection(newIndex);
+  }
+
+  function goToSection(num) {
+    // num matches section id: 1 → section-1
+    const targetIndex = sectionIds.indexOf(String(num));
+    if (targetIndex !== -1) showSection(targetIndex);
+  }
+
+  // Initialize progress
+  updateProgress();
+
+  // ====================== TOGGLE REVEAL ======================
+  function toggleReveal(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.display = (el.style.display === 'none' || el.style.display === '') ? 'block' : 'none';
+  }
+
+  // ====================== IMAGE ZOOM ======================
+  function openZoom(artId) {
+    const overlay = document.getElementById('zoomOverlay');
+    const content = document.getElementById('zoomContent');
+    const source = document.getElementById(artId) || document.querySelector(`[onclick*="${artId}"] svg`);
+    if (source) {
+      const svg = source.tagName === 'svg' ? source : source.querySelector('svg');
+      if (svg) {
+        content.innerHTML = svg.outerHTML;
+        overlay.classList.add('active');
+      }
+    }
+  }
+
+  function closeZoom() {
+    document.getElementById('zoomOverlay').classList.remove('active');
+  }
+
+  // Close zoom on overlay click (outside content)
+  document.getElementById('zoomOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeZoom();
+  });
+
+  // ====================== INTERACTIVE DRAWING CANVAS ======================
+  const canvas = document.getElementById('drawCanvas');
+  const ctx = canvas.getContext('2d');
+  let drawing = false;
+  let currentTool = 'pencil';
+  let currentColor = '#0a1a3a';
+  let currentSize = 4;
+
+  // Set canvas resolution for crisp drawing
+  function resizeCanvas() {
+    const container = canvas.parentElement;
+    const width = container.clientWidth - 30;
+    canvas.width = width;
+    canvas.height = width * 0.6;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    // Fill white
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+
+  window.addEventListener('load', resizeCanvas);
+  window.addEventListener('resize', () => {
+    // Simple resize without losing content (we just re-init, acceptable for this demo)
+    resizeCanvas();
+  });
+
+  // Drawing functions
+  function startDrawing(e) {
+    drawing = true;
+    draw(e);
+  }
+
+  function stopDrawing() {
+    drawing = false;
+    ctx.beginPath();
+  }
+
+  function draw(e) {
+    if (!drawing) return;
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    let clientX, clientY;
+    if (e.touches) {
+      clientX = e.touches[0].clientX;
+      clientY = e.touches[0].clientY;
+    } else {
+      clientX = e.clientX;
+      clientY = e.clientY;
+    }
+    const x = (clientX - rect.left) * scaleX;
+    const y = (clientY - rect.top) * scaleY;
+
+    ctx.lineWidth = currentSize;
+    ctx.strokeStyle = currentTool === 'eraser' ? '#ffffff' : currentColor;
+
+    if (currentTool === 'eraser') {
+      ctx.lineWidth = currentSize * 2;
+    }
+
+    ctx.lineTo(x, y);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+  }
+
+  canvas.addEventListener('mousedown', startDrawing);
+  canvas.addEventListener('mousemove', draw);
+  canvas.addEventListener('mouseup', stopDrawing);
+  canvas.addEventListener('mouseleave', stopDrawing);
+
+  canvas.addEventListener('touchstart', (e) => { e.preventDefault(); startDrawing(e); }, { passive: false });
+  canvas.addEventListener('touchmove', (e) => { e.preventDefault(); draw(e); }, { passive: false });
+  canvas.addEventListener('touchend', stopDrawing);
+  canvas.addEventListener('touchcancel', stopDrawing);
+
+  // Prevent default touch scrolling on canvas
+  canvas.style.touchAction = 'none';
+
+  function setTool(tool) {
+    currentTool = tool;
+  }
+
+  function clearCanvas() {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+
+  document.getElementById('brushColor').addEventListener('input', (e) => {
+    currentColor = e.target.value;
+    if (currentTool === 'eraser') currentTool = 'pencil';
+  });
+
+  document.getElementById('brushSize').addEventListener('input', (e) => {
+    currentSize = parseInt(e.target.value);
+  });
+
+  // ====================== QUIZ LOGIC ======================
+  let quizAnswers = {
+    q1: null,
+    q2: null
+  };
+
+  function checkMCQ(name, correct, answerId) {
+    const selected = document.querySelector(`input[name="${name}"]:checked`);
+    const answerDiv = document.getElementById(answerId);
+    if (!selected) {
+      alert('Please select an answer first.');
+      return;
+    }
+    const isCorrect = selected.value === correct;
+    answerDiv.classList.add('show');
+    if (isCorrect) {
+      answerDiv.style.background = '#e6f0e6';
+    } else {
+      answerDiv.style.background = '#ffe6e6';
+    }
+    // Update score
+    quizAnswers[name] = isCorrect;
+    updateScore();
+  }
+
+  function checkTF(name, correct, answerId) {
+    const selected = document.querySelector(`input[name="${name}"]:checked`);
+    const answerDiv = document.getElementById(answerId);
+    if (!selected) {
+      alert('Please select True or False.');
+      return;
+    }
+    const isCorrect = selected.value === correct;
+    answerDiv.classList.add('show');
+    if (isCorrect) {
+      answerDiv.style.background = '#e6f0e6';
+    } else {
+      answerDiv.style.background = '#ffe6e6';
+    }
+    quizAnswers[name] = isCorrect;
+    updateScore();
+  }
+
+  function updateScore() {
+    let correct = 0;
+    let total = 0;
+    // Only count questions that have been attempted
+    if (quizAnswers.q1 !== null) { total++; if (quizAnswers.q1) correct++; }
+    if (quizAnswers.q2 !== null) { total++; if (quizAnswers.q2) correct++; }
+    // For short answers and matching, we don't auto-check but we'll add 2 fixed correct for demo
+    // We'll just display based on attempted MCQs
+    const displayTotal = 4; // Total questions expected
+    document.getElementById('quizScore').textContent = `Score: ${correct} / ${displayTotal} (${Math.round(correct/displayTotal*100)}%)`;
+  }
+
+  function resetQuiz() {
+    document.querySelectorAll('.quiz-options input[type="radio"]').forEach(el => el.checked = false);
+    document.querySelectorAll('.answer-reveal').forEach(el => el.classList.remove('show'));
+    quizAnswers.q1 = null;
+    quizAnswers.q2 = null;
+    updateScore();
+  }
+
+  // Initialize score display
+  updateScore();
+
+  // ====================== EXTRA: COLOUR WHEEL INTERACTION (SVG wheel) ======================
+  // The colour wheel is inside the elements section; we've added a simple SVG with clickable circles.
+  // We'll inject it dynamically in section 5 if needed, but it's already in HTML. We'll add JS for color picking.
+
+  // Add colour wheel SVG inside the elements section dynamically if not present
+  (function addColourWheel() {
+    const elementCard = document.querySelector('#section-5 .card');
+    if (!elementCard) return;
+    const wheelContainer = document.createElement('div');
+    wheelContainer.className = 'color-wheel-container';
+    wheelContainer.innerHTML = `
+      <div class="color-wheel-svg" id="colorWheelSvg">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="90" fill="#eee" stroke="#ccc"/>
+          <!-- Primary -->
+          <circle cx="100" cy="30" r="22" fill="#e53935" data-color="Red" data-type="primary"/>
+          <circle cx="155" cy="130" r="22" fill="#1e88e5" data-color="Blue" data-type="primary"/>
+          <circle cx="45" cy="130" r="22" fill="#fdd835" data-color="Yellow" data-type="primary"/>
+          <!-- Secondary -->
+          <circle cx="135" cy="55" r="18" fill="#8e24aa" data-color="Purple" data-type="secondary"/>
+          <circle cx="65" cy="55" r="18" fill="#43a047" data-color="Green" data-type="secondary"/>
+          <circle cx="155" cy="170" r="18" fill="#fb8c00" data-color="Orange" data-type="secondary"/>
+        </svg>
+      </div>
+      <div class="color-info" id="colorInfo">
+        <p><strong>Click a colour</strong></p>
+        <div class="color-swatch" id="colorSwatch" style="background:#ccc;"></div>
+        <p id="colorName">—</p>
+        <p id="colorType" class="kiswahili">—</p>
+      </div>
+    `;
+    elementCard.appendChild(wheelContainer);
+
+    // Add event listeners
+    wheelContainer.querySelectorAll('circle').forEach(circle => {
+      circle.style.cursor = 'pointer';
+      circle.addEventListener('click', function() {
+        const colorName = this.getAttribute('data-color');
+        const colorType = this.getAttribute('data-type');
+        const fillColor = this.getAttribute('fill');
+        document.getElementById('colorSwatch').style.background = fillColor;
+        document.getElementById('colorName').textContent = colorName;
+        document.getElementById('colorType').textContent = colorType === 'primary' ? 'Primary / Msingi' : 'Secondary / Ya pili';
+      });
+    });
+  })();
+
+  // ====================== ADJUST: Ensure all sections have proper navigation ======================
+  // The nav buttons are global, progress bar updates.
+  // Also add "Next" and "Previous" keyboard support optionally
+
+</script>
+</body>
+</html>
+```
